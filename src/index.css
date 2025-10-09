@@ -8,3 +8,7 @@ body{
   background-color: rgb(183, 235, 239);
   font-family: "Poppins", sans-serif;
 }
+.app{
+  display: grid;
+  height: 100vh;
+}
