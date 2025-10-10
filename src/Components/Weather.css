@@ -50,7 +50,7 @@
 .detailsbottom .col{
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     font-size: 1.5rem;
     color: #fff;
 }
