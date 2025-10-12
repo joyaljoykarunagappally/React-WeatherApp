@@ -14,7 +14,7 @@ const Weather = () => {
       </div>
       <div className="maincont">
         <img src={clear}/>
-        <div>24°<span> c</span></div>
+        <div>26°<span> c</span></div>
         <h2>London</h2>
       </div>
     <div className='detailsbottom'>
