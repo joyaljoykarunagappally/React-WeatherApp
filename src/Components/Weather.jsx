@@ -30,11 +30,17 @@ const Weather = () => {
   }
   const [weatherdata,setweatherdata]=useState(false)
 const search = async(city)=>{
+  if(city===""){
+    alert("Enter a city");
+  }
   try {
     const url= `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${import.meta.env.VITE_APP_ID}`;
     const response= await fetch(url);
     const data= await response.json();
-    console.log(data);
+    if(!response.ok){
+      alert(data.message);
+      return;
+    }
     const icon=allicons[data.weather[0].icon] || clear_icon;
     setweatherdata({
       humidity:data.main.humidity,
@@ -44,7 +50,8 @@ const search = async(city)=>{
       icon:icon
     })
   } catch (error) {
-    
+    setweatherdata(false);
+    console.error("Error in fetching weather data")
   }
 
 }
@@ -55,10 +62,11 @@ useEffect(()=>{
   return (
     <div className='weather'>
       <div className='search'>
-        <input type='text' ref={inputref} placeholder='Search'></input>
+        <input type='text' ref={inputref} placeholder='Search' onKeyDown={(e)=>{if(e.key==='Enter'){search(inputref.current.value);}}} spellCheck='false'></input>
         <img src={search_icon} alt='Weather Image' onClick={()=>search(inputref.current.value)}/>
       </div>
-      <div className="maincont">
+      {weatherdata?<>
+<div className="maincont">
         <img src={weatherdata.icon}/>
         <div>{weatherdata.temperature}°<span>c</span></div>
         <h2>{weatherdata.location}</h2>
@@ -80,6 +88,8 @@ useEffect(()=>{
       </div>
       <div></div>
     </div>
+      </>:<></>}
+      
 
     </div>
   )
